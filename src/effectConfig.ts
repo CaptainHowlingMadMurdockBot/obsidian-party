@@ -115,10 +115,8 @@ export class EffectConfigurationModal extends Modal {
 				button
 					.setIcon("copy")
 					.setTooltip("Copy")
-					.onClick(() => {
-						navigator.clipboard.writeText(
-							JSON.stringify(this.option, null, 2)
-						);
+					.onClick(async () => {
+						await navigator.clipboard.writeText(JSON.stringify(this.option, null, 2));
 						new Notice("Copied config to clipboard");
 					})
 			)
@@ -265,10 +263,11 @@ export class EffectConfigurationModal extends Modal {
 								this.display();
 							})
 							.setTooltip(name);
-						button.buttonEl.innerHTML = shape;
-						const el = button.buttonEl.firstChild as HTMLElement;
-						if (!el) return;
-						applyColor(el, "var(--text-normal)");
+						button.buttonEl.empty();
+						        button.buttonEl.createDiv().innerHTML = shape;
+						                    const el = button.buttonEl.firstChild as HTMLElement;
+						        if (!el) return;
+						        applyColor(el, "var(--text-normal)");
 					} // set svg image as button content
 				);
 			}

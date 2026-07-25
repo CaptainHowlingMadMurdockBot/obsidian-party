@@ -67,7 +67,7 @@ export default class ObsidianParty extends Plugin {
 
 		this.registerDomEvent(window, "click", (evt: MouseEvent) => {
 			const target = evt.target as HTMLElement;
-			if (target && target.instanceOf(HTMLElement)) {
+			if (target && target instanceof HTMLElement) {
 				let t;
 				if (document.body.contains(target)) {
 					t = party.Rect.fromElement(target);

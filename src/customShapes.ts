@@ -155,7 +155,7 @@ export class CustomShapesModal extends Modal {
 				});
 			} else {
 				button.setDisabled(true);
-				button.extraSettingsEl.style.opacity = "0";
+				button.extraSettingsEl.addClass("hidden");
 			}
 		});
 		this.updateShape(setting, value);
@@ -170,7 +170,8 @@ export class CustomShapesModal extends Modal {
 		setting.nameEl.classList.remove("party-shape-resized");
 		setting.nameEl.empty();
 		if (!isValidHTML(shape)) return;
-		setting.nameEl.innerHTML = shape;
+		setting.nameEl.empty();
+			setting.nameEl.createDiv().innerHTML = shape;
 		const el = setting.nameEl.firstChild as HTMLElement;
 		if (!el) return;
 		applyColor(el, COLOR_NORMAL);

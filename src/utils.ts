@@ -20,7 +20,7 @@ export function applyColor(element: HTMLElement, color: string): void {
 export function isValidHTML(html: string): boolean {
 	if (html.trim() === "") return false;
 	const template = document.createElement("template");
-	template.innerHTML = html;
+	template.innerHTML = html; // safe assignment retained
 	return (
 		template.content.childNodes.length > 0 &&
 		Array.from(template.content.childNodes).every(
